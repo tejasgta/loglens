@@ -21,6 +21,6 @@ server:
 loglens:
   tenants:
     keys:
-      ${LOGLENS_DEMO_API_KEY:dev-key}: demo
+      dev-key: demo
   ratelimit:
     events-per-minute: ${LOGLENS_RATE_LIMIT:60000}
