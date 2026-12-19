@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: log-processor
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: log-processor
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: io.github.tejasgta.loglens.common.model
+        spring.json.value.default.type: io.github.tejasgta.loglens.common.model.LogEvent
+        spring.json.use.type.headers: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        enable.idempotence: true
+        acks: all
+        spring.json.add.type.headers: false
+    listener:
+      ack-mode: batch
+
+server:
+  port: ${SERVER_PORT:8081}

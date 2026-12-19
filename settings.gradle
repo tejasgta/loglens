@@ -1,0 +1,5 @@
+rootProject.name = 'loglens'
+
+include 'common'
+include 'ingest-api'
+include 'log-processor'

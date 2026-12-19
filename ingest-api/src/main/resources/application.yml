@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: ingest-api
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        enable.idempotence: true
+        acks: all
+        spring.json.add.type.headers: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+loglens:
+  tenants:
+    keys:
+      ${LOGLENS_DEMO_API_KEY:dev-key}: demo
+  ratelimit:
+    events-per-minute: ${LOGLENS_RATE_LIMIT:60000}
